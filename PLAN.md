@@ -51,7 +51,8 @@ instalacji zostawia maszynę w stanie trudnym do diagnozy.
 ## 2. K3s z wyłączonym Traefikiem
 
 **Co:**
-1. Zapisać `/etc/rancher/k3s/config.yaml` z `disable: [traefik]` i `write-kubeconfig-mode: "0644"`.
+1. Zapisać drop-in `/etc/rancher/k3s/config.yaml.d/10-provision.yaml` z `disable+: [traefik]` i `write-kubeconfig-mode: "0644"`
+   (bez nadpisywania `config.yaml`, więc inne ustawienia K3s zostają; `+` dopisuje do listy `disable`).
 2. Jeśli K3s nie jest zainstalowany, zainstalować go oficjalnym instalatorem
    (wersja z `K3S_VERSION`).
    Jeśli jest zainstalowany, a konfiguracja się zmieniła, zrestartować usługę `k3s`.
