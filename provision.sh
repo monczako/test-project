@@ -14,7 +14,7 @@ URL="http://${APP_HOST}"; [[ "$APP_PORT" == 80 ]] || URL+=":${APP_PORT}"
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 
 log() { printf '\n==> %s\n' "$*"; }
-trap 'echo "BŁĄD w linii $LINENO: $BASH_COMMAND" >&2' ERR
+trap 'echo "ERROR at line $LINENO: $BASH_COMMAND" >&2' ERR
 
 [[ $EUID -eq 0 ]] || exec sudo bash "$0" "$@"
 
